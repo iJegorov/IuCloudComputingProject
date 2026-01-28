@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>ToDo List</title>
+{% endblock %}
+
+{% block body %}
+  <div class="container">
+    <div class="header">
+      <h1>ToDo List</h1>
+    </div>
+
+    <!-- Add Task Form -->
+    <form action="/" method="POST" class="add-form">
+      <input 
+        type="text" 
+        name="content" 
+        id="content" 
+        placeholder="Enter new task..." 
+        required 
+        autofocus
+      >
+      <button type="submit">Add Task</button>
+    </form>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Task</th>
+          <th>Added</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% if tasks %}
+          {% for task in tasks %}
+          <tr>
+            <td>{{ task.content }}</td>
+            <td>{{ task.date_created.strftime('%Y-%m-%d %H:%M') }}</td>
+            <td class="actions">
+              <a href="/delete/{{ task.id }}" class="delete">Delete</a>
+              <a href="/update/{{ task.id }}" class="update">Update</a>
+            </td>
+          </tr>
+          {% endfor %}
+        {% else %}
+          <tr>
+            <td colspan="3" class="empty">No tasks yet. Add your first one! ✨</td>
+          </tr>
+        {% endif %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
